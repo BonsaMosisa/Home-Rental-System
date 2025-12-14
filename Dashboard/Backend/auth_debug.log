@@ -1,0 +1,122 @@
+[2025-05-12 14:18:08] Created admins table and default superadmin account
+[2025-05-12 14:18:08] Created admin_auth_logs table
+[2025-05-12 14:18:08] Created admin_remember_tokens table
+[2025-05-12 14:18:08] Login attempt for username: superadmin
+[2025-05-12 14:18:08] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 14:18:08] Password verified successfully
+[2025-05-12 14:18:08] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-12 14:39:32] Login attempt for username: superadmin
+[2025-05-12 14:39:32] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 14:39:32] Password verified successfully
+[2025-05-12 14:39:32] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-12 17:08:39] Login attempt for username: superadmin
+[2025-05-12 17:08:39] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 17:08:40] Password verified successfully
+[2025-05-12 17:08:40] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-12 18:54:17] Login attempt for username: superadmin
+[2025-05-12 18:54:17] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 18:54:17] Password verified successfully
+[2025-05-12 18:54:17] Auth attempt: username=superadmin, success=1, ip=127.0.0.1
+[2025-05-12 18:55:22] Login attempt for username: superadmin
+[2025-05-12 18:55:22] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 18:55:23] Password verified successfully
+[2025-05-12 18:55:23] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-12 19:04:58] Login attempt for username: superadmin
+[2025-05-12 19:04:58] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 19:04:58] Password verified successfully
+[2025-05-12 19:04:58] Auth attempt: username=superadmin, success=1, ip=127.0.0.1
+[2025-05-12 20:39:03] Login attempt for username: superadmin
+[2025-05-12 20:39:03] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-12 20:39:03] Password verified successfully
+[2025-05-12 20:39:03] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-13 07:17:55] Login attempt for username: superadmin
+[2025-05-13 07:17:55] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-13 07:17:55] Password verified successfully
+[2025-05-13 07:17:55] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-13 10:35:33] Login attempt for username: superadmin
+[2025-05-13 10:35:33] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-13 10:35:33] Password verified successfully
+[2025-05-13 10:35:33] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-16 05:52:38] Login attempt for username: superadmin
+[2025-05-16 05:52:38] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-16 05:52:38] Password verified successfully
+[2025-05-16 05:52:38] Auth attempt: username=superadmin, success=1, ip=192.168.234.75
+[2025-05-19 12:34:26] Login attempt for username: superadmin
+[2025-05-19 12:34:26] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-19 12:34:27] Password verified successfully
+[2025-05-19 12:34:27] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-19 17:19:04] Login attempt for username: superadmin
+[2025-05-19 17:19:04] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-05-19 17:19:04] Password verified successfully
+[2025-05-19 17:19:04] Auth attempt: username=superadmin, success=1, ip=::1
+[2025-05-19 17:35:32] Login attempt for username: Bonat
+[2025-05-19 17:35:32] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-19 17:35:32] Password verification failed
+[2025-05-19 17:35:32] Auth attempt: username=Bonat, success=0, ip=::1
+[2025-05-19 17:36:01] Login attempt for username: Bonat
+[2025-05-19 17:36:01] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-19 17:36:02] Password verified successfully
+[2025-05-19 17:36:02] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-19 17:55:04] Login attempt for username: Bonat
+[2025-05-19 17:55:04] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-19 17:55:04] Password verified successfully
+[2025-05-19 17:55:04] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-19 18:13:23] Login attempt for username: Bonat
+[2025-05-19 18:13:23] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-19 18:13:23] Password verified successfully
+[2025-05-19 18:13:23] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-20 10:53:52] Login attempt for username: Bonat
+[2025-05-20 10:53:52] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 10:53:52] Password verified successfully
+[2025-05-20 10:53:52] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-20 11:21:17] Login attempt for username: Bonat
+[2025-05-20 11:21:17] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 11:21:17] Password verification failed
+[2025-05-20 11:21:17] Auth attempt: username=Bonat, success=0, ip=127.0.0.1
+[2025-05-20 11:21:28] Login attempt for username: Bonit
+[2025-05-20 11:21:28] User not found
+[2025-05-20 11:21:28] Auth attempt: username=Bonit, success=0, ip=127.0.0.1
+[2025-05-20 11:21:42] Login attempt for username: Bonat
+[2025-05-20 11:21:42] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 11:21:42] Password verified successfully
+[2025-05-20 11:21:42] Auth attempt: username=Bonat, success=1, ip=127.0.0.1
+[2025-05-20 13:36:19] Login attempt for username: Bonat
+[2025-05-20 13:36:19] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 13:36:19] Password verified successfully
+[2025-05-20 13:36:19] Auth attempt: username=Bonat, success=1, ip=127.0.0.1
+[2025-05-20 18:49:43] Login attempt for username: Bonat
+[2025-05-20 18:49:43] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 18:49:43] Password verified successfully
+[2025-05-20 18:49:43] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-20 18:52:14] Login attempt for username: Bonat
+[2025-05-20 18:52:14] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 18:52:14] Password verified successfully
+[2025-05-20 18:52:14] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-20 21:14:47] Login attempt for username: Bonat
+[2025-05-20 21:14:47] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 21:14:47] Password verified successfully
+[2025-05-20 21:14:47] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-20 22:45:58] Login attempt for username: Bonat
+[2025-05-20 22:45:58] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-20 22:45:58] Password verified successfully
+[2025-05-20 22:45:58] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-22 08:31:18] Login attempt for username: Bonat
+[2025-05-22 08:31:18] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-22 08:31:18] Password verified successfully
+[2025-05-22 08:31:18] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-22 20:42:19] Login attempt for username: Bonat
+[2025-05-22 20:42:19] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-22 20:42:19] Password verified successfully
+[2025-05-22 20:42:19] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-05-26 07:57:44] Login attempt for username: Bonat
+[2025-05-26 07:57:44] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-26 07:57:44] Password verification failed
+[2025-05-26 07:57:44] Auth attempt: username=Bonat, success=0, ip=::1
+[2025-05-26 07:57:52] Login attempt for username: Bonat
+[2025-05-26 07:57:52] User found: {"id":3,"username":"Bonat","password":"$2y$10$dLqRZNNkgbe6HOpBqFrc\/OYkrNOhTJkQvskISX\/sxIuSU7VdHy\/gC","email":"bonat@gmail.com","first_name":"Bona","last_name":"Tolosa","is_super_admin":1,"status":"active"}
+[2025-05-26 07:57:52] Password verified successfully
+[2025-05-26 07:57:52] Auth attempt: username=Bonat, success=1, ip=::1
+[2025-12-14 18:48:26] Login attempt for username: superadmin
+[2025-12-14 18:48:26] User found: {"id":1,"username":"superadmin","password":"$2y$10$bUsZnWyDtQMNSTpq46krH.SjgjTcdmEjSc7mnYaH\/8Jj4GUnE7XpG","email":"admin@homerentalsystem.com","first_name":"Super","last_name":"Admin","is_super_admin":1,"status":"active"}
+[2025-12-14 18:48:26] Password verified successfully
+[2025-12-14 18:48:26] Auth attempt: username=superadmin, success=1, ip=::1

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property Details</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="CSS/details.css" />
+    <script src="Javascript/details.js"></script>
+  </head>
+  <body>
+    <div class="property-container">
+      <!-- New Filter Panel -->
+
+      <div class="property-header">
+        <h1>Beautiful 3-Bedroom Apartment in Bole</h1>
+        <button
+          class="bookmark-btn"
+          id="bookmarkBtn"
+          onclick="toggleBookmark()"
+        >
+          <i class="far fa-bookmark"></i>
+        </button>
+        <div class="location">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Bole Subcity, Kebele 03, Addis Ababa</span>
+        </div>
+        <div class="price">
+          ETB 15,000/month
+          <div class="price-type">Negotiable</div>
+        </div>
+      </div>
+      <div class="main-content">
+        <div class="main-image-container" id="mainImageContainer">
+          <img
+            id="mainImage"
+            class="main-image"
+            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            alt="Property Image"
+          />
+          <div class="zoom-area" id="zoomArea"></div>
+        </div>
+        <div class="thumbnail-container">
+          <div
+            class="thumbnail active"
+            onclick="changeMainImage('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80', this)"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+              alt="Thumbnail 1"
+            />
+          </div>
+          <div
+            class="thumbnail"
+            onclick="changeMainImage('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80', this)"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+              alt="Thumbnail 2"
+            />
+          </div>
+          <div
+            class="thumbnail"
+            onclick="changeMainImage('https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80', this)"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+              alt="Thumbnail 3"
+            />
+          </div>
+          <div
+            class="thumbnail"
+            onclick="changeMainImage('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80', this)"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+              alt="Thumbnail 4"
+            />
+          </div>
+        </div>
+        <div class="details-section">
+          <h2>Property Details</h2>
+          <div class="features">
+            <div class="feature">
+              <i class="fas fa-bed"></i>
+              <span>3 Bedrooms</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-bath"></i>
+              <span>2 Bathrooms</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-ruler-combined"></i>
+              <span>120 sq.m</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-building"></i>
+              <span>Apartment</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-layer-group"></i>
+              <span>3rd Floor</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-car"></i>
+              <span>Parking Available</span>
+            </div>
+          </div>
+        </div>
+        <div class="details-section">
+          <h2>Description</h2>
+          <p class="description">
+            This beautiful 3-bedroom apartment is located in the heart of Bole,
+            one of Addis Ababa's most desirable neighborhoods. The apartment
+            features a modern kitchen with high-quality appliances, spacious
+            living areas, and large windows that provide plenty of natural
+            light. The master bedroom includes an en-suite bathroom and walk-in
+            closet. The building offers 24/7 security, elevator access, and a
+            shared garden area. Perfect for families or professionals looking
+            for a comfortable living space in a prime location.
+          </p>
+        </div>
+        <div class="details-section">
+          <h2>Amenities</h2>
+          <div class="features">
+            <div class="feature">
+              <i class="fas fa-wifi"></i>
+              <span>High-Speed Internet</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-tv"></i>
+              <span>Cable TV</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-utensils"></i>
+              <span>Fully Equipped Kitchen</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-fan"></i>
+              <span>Air Conditioning</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-water"></i>
+              <span>24/7 Water Supply</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-shield-alt"></i>
+              <span>Security System</span>
+            </div>
+          </div>
+        </div>
+        <!-- MOVED RECOMMENDED PROPERTIES SECTION HERE -->
+      </div>
+      <div class="recommended-section">
+        <h2>Recommended Properties</h2>
+        <div class="recommended-properties">
+          <div class="recommended-property">
+            <button
+              class="property-bookmark"
+              onclick="togglePropertyBookmark(this)"
+            >
+              <i class="far fa-bookmark"></i>
+            </button>
+            <div class="property-image">
+              <img
+                src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Property 1"
+              />
+              <span class="property-status status-available">Available</span>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Modern 2-Bedroom Apartment</h3>
+              <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Kazanchis, Addis Ababa</span>
+              </div>
+              <div class="property-price">
+                ETB 12,000/month
+                <span class="property-price-type">Fixed</span>
+              </div>
+              <button class="view-details-btn">View Details</button>
+            </div>
+          </div>
+          <div class="recommended-property">
+            <button
+              class="property-bookmark"
+              onclick="togglePropertyBookmark(this)"
+            >
+              <i class="far fa-bookmark"></i>
+            </button>
+            <div class="property-image">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Property 2"
+              />
+              <span class="property-status status-rented">Rented</span>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Spacious 4-Bedroom Villa</h3>
+              <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Old Airport, Addis Ababa</span>
+              </div>
+              <div class="property-price">
+                ETB 25,000/month
+                <span class="property-price-type">Negotiable</span>
+              </div>
+              <button class="view-details-btn">View Details</button>
+            </div>
+          </div>
+          <div class="recommended-property">
+            <button
+              class="property-bookmark"
+              onclick="togglePropertyBookmark(this)"
+            >
+              <i class="far fa-bookmark"></i>
+            </button>
+            <div class="property-image">
+              <img
+                src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Property 3"
+              />
+              <span class="property-status status-available">Available</span>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Cozy 1-Bedroom Condo</h3>
+              <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Piassa, Addis Ababa</span>
+              </div>
+              <div class="property-price">
+                ETB 8,000/month <span class="property-price-type">Fixed</span>
+              </div>
+              <button class="view-details-btn">View Details</button>
+            </div>
+          </div>
+          <div class="recommended-property">
+            <button
+              class="property-bookmark"
+              onclick="togglePropertyBookmark(this)"
+            >
+              <i class="far fa-bookmark"></i>
+            </button>
+            <div class="property-image">
+              <img
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                alt="Property 4"
+              />
+              <span class="property-status status-available">Available</span>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Luxury Penthouse</h3>
+              <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bole, Addis Ababa</span>
+              </div>
+              <div class="property-price">
+                ETB 35,000/month
+                <span class="property-price-type">Negotiable</span>
+              </div>
+              <button class="view-details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Sidebar Content -->
+      <div class="sidebar-content">
+        <div class="location-details">
+          <h2>Location Details</h2>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Bole
+            Subcity, Kebele 03, House No. 45
+          </p>
+          <p>
+            <i class="fas fa-compass"></i> <strong>Area:</strong> Near Bole
+            Medhanealem Church
+          </p>
+          <p>
+            <i class="fas fa-subway"></i> <strong>Transport:</strong> 5 min walk
+            to Bole Road, 10 min to Bole Airport
+          </p>
+          <p>
+            <i class="fas fa-utensils"></i>
+            <strong>Amenities Nearby:</strong> Restaurants, supermarkets, banks
+            within walking distance
+          </p>
+        </div>
+
+        <div class="contact-section">
+          <h2>Contact Owner</h2>
+          <div class="owner-info">
+            <div class="owner-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div>
+              <div class="owner-name">Amanuel Kebede</div>
+              <div class="owner-status">Property Owner</div>
+            </div>
+          </div>
+          <div class="contact-buttons">
+            <button class="contact-btn call-btn" onclick="callOwner()">
+              <i class="fas fa-phone"></i> Call Now
+            </button>
+            <button class="contact-btn message-btn" onclick="messageOwner()">
+              <i class="fas fa-envelope"></i> Send Message
+            </button>
+          </div>
+        </div>
+        <div class="map-container">
+          <div id="propertyMap"></div>
+        </div>
+      </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="Javascript/details.js">
+                  // Initialize map with precise location
+           // Initialize map with precise location
+      function initMap() {
+        // Check if map container exists
+        if (!document.getElementById('propertyMap')) {
+            console.error('Map container not found');
+            return;
+        }
+
+        // Coordinates for Bole, Addis Ababa (example)
+        const propertyLocation = [8.9806, 38.7998];
+
+        // Create map centered on property location
+        const map = L.map('propertyMap').setView(propertyLocation, 15);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19,
+        }).addTo(map);
+
+        // Add marker for property location
+        L.marker(propertyLocation)
+            .addTo(map)
+            .bindPopup('Property Location<br>Bole Subcity, Addis Ababa')
+            .openPopup();
+
+        // Add circle to show approximate area
+        L.circle(propertyLocation, {
+            color: '#1a237e',
+            fillColor: '#3949ab',
+            fillOpacity: 0.3,
+            radius: 200
+        }).addTo(map);
+      }
+
+      // Initialize map when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        initMap();
+      });
+    </script>
+  </body>
+</html>

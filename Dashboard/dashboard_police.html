@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Rental Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #3949ab;
+            --danger: #e53935;
+            --success: #43a047;
+            --warning: #fb8c00;
+            --gray: #f5f5f5;
+            --dark-gray: #e0e0e0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            padding: 30px 20px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+            z-index: 100;
+            color: white;
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: white;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sidebar li {
+            margin: 16px 0;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar li.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .sidebar li:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 270px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .main h1 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--dark-gray);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* Status indicators */
+        .status {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .ongoing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .flagged {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .verified {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .wanted {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* Buttons */
+        .view-btn, .flag-btn, .download-btn, .print-btn, .verify-btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 8px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-btn { 
+            background-color: var(--primary-light);
+            color: white;
+        }
+        .view-btn:hover { 
+            background-color: var(--primary); 
+            transform: translateY(-2px);
+        }
+        
+        .flag-btn { 
+            background-color: var(--danger);
+            color: white;
+        }
+        .flag-btn:hover { 
+            background-color: #c62828; 
+            transform: translateY(-2px);
+        }
+        
+        .verify-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        .verify-btn:hover {
+            background-color: #2e7d32;
+            transform: translateY(-2px);
+        }
+        
+        .download-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        .download-btn:hover {
+            background-color: #2e7d32;
+            transform: translateY(-2px);
+        }
+        
+        .print-btn {
+            background-color: var(--warning);
+            color: white;
+            margin-top: 20px;
+        }
+        .print-btn:hover {
+            background-color: #f57c00;
+            transform: translateY(-2px);
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background-color: var(--gray);
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Modal */
+        .details-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .details-modal h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-modal p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .details-modal strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+        }
+
+        /* Homeowner profile */
+        .profile-card {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-light);
+        }
+
+        .profile-info h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        /* Graph box */
+        .graph-box, .watchlist {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .watchlist ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .watchlist li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid var(--danger);
+            font-weight: 500;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                left: 0;
+                width: 100%;
+                height: auto;
+                padding: 15px;
+                z-index: 100;
+                display: flex;
+                justify-content: space-around;
+            }
+
+            .sidebar h2, .sidebar ul {
+                display: flex;
+                gap: 10px;
+            }
+
+            .sidebar h2 {
+                display: none;
+            }
+
+            .sidebar li {
+                margin: 0;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 20px 100px 20px;
+            }
+
+            .flex {
+                flex-direction: column;
+            }
+
+            .graph-box, .watchlist {
+                min-width: 100%;
+            }
+            
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Police Panel</h2>
+        <ul>
+            <li class="active">📊 Dashboard</li>
+            <li>🏠 Rental Requests</li>
+            <li>📝 Reports</li>
+            <li>🔔 Notifications</li>
+            <li>🚪 Logout</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h1>Rental Verification Dashboard</h1>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('rental-tab')">Rental Requests</div>
+            <div class="tab" onclick="switchTab('homeowners-tab')">Homeowners</div>
+            <div class="tab" onclick="switchTab('flagged-tab')">Flagged Cases</div>
+        </div>
+        
+        <!-- Rental Requests Tab -->
+        <div id="rental-tab" class="tab-content active">
+            <div class="card">
+                <table width="100%">
+                    <thead>
+                        <tr>
+                            <th>Tenant</th>
+                            <th>Homeowner</th>
+                            <th>Property</th>
+                            <th>Verification</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Saba H.</td>
+                            <td>Mr. Kedir</td>
+                            <td>Adama #12</td>
+                            <td><span class="status verified">Verified ✔️</span></td>
+                            <td>Mar 2025</td>
+                            <td>Aug 2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('verified')">👁️ View</button>
+                                <button class="flag-btn">🚩 Flag</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Roba A.</td>
+                            <td>Ms. Alem</td>
+                            <td>Addis #45B</td>
+                            <td><span class="status wanted">Wanted ⚠️</span></td>
+                            <td>Apr 2025</td>
+                            <td>Oct 2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('wanted')">👁️ View</button>
+                                <button class="verify-btn">✅ Verify</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Lemi T.</td>
+                            <td>Mr. Abebe</td>
+                            <td>Debre Zeit #7</td>
+                            <td><span class="status pending">Pending ⌛</span></td>
+                            <td>May 2025</td>
+                            <td>Nov 2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('pending')">👁️ View</button>
+                                <button class="verify-btn">🔍 Check</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Dawit M.</td>
+                            <td>Ms. Selam</td>
+                            <td>Jimma #23</td>
+                            <td><span class="status flagged">Flagged 🚩</span></td>
+                            <td>Jun 2025</td>
+                            <td>Dec 2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('flagged')">👁️ View</button>
+                                <button class="verify-btn">✅ Clear</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex">
+                <div class="card graph-box">
+                    <h3>Verification Activity</h3>
+                    <canvas id="verificationGraph"></canvas>
+                </div>
+                
+                <div class="card watchlist">
+                    <h3>Pending Verifications</h3>
+                    <ul>
+                        <li>Lemi T. - New application</li>
+                        <li>Kebede H. - ID verification needed</li>
+                        <li>Marta S. - Background check in progress</li>
+                    </ul>
+                    <button class="download-btn">📥 Download Report</button>
+                    <button class="print-btn" onclick="window.print()">🖨️ Print Dashboard</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Homeowners Tab -->
+        <div id="homeowners-tab" class="tab-content">
+            <div class="card">
+                <h3>Registered Homeowners</h3>
+                <table width="100%">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Properties</th>
+                            <th>Location</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mr. Kedir Mohammed</td>
+                            <td>ET-4456789</td>
+                            <td>3</td>
+                            <td>Adama</td>
+                            <td>0912-345678</td>
+                            <td>
+                                <button class="view-btn" onclick="showHomeownerDetails()">👁️ View</button>
+                                <button class="view-btn">📝 Requests (2)</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ms. Alem Tesfaye</td>
+                            <td>ET-5567890</td>
+                            <td>1</td>
+                            <td>Addis Ababa</td>
+                            <td>0913-456789</td>
+                            <td>
+                                <button class="view-btn" onclick="showHomeownerDetails()">👁️ View</button>
+                                <button class="view-btn">📝 Requests (1)</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Mr. Abebe Kebede</td>
+                            <td>ET-6678901</td>
+                            <td>2</td>
+                            <td>Debre Zeit</td>
+                            <td>0914-567890</td>
+                            <td>
+                                <button class="view-btn" onclick="showHomeownerDetails()">👁️ View</button>
+                                <button class="view-btn">📝 Requests (0)</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ms. Selam Worku</td>
+                            <td>ET-7789012</td>
+                            <td>4</td>
+                            <td>Jimma</td>
+                            <td>0915-678901</td>
+                            <td>
+                                <button class="view-btn" onclick="showHomeownerDetails()">👁️ View</button>
+                                <button class="view-btn">📝 Requests (3)</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="flex">
+                <div class="card graph-box">
+                    <h3>Homeowner Distribution</h3>
+                    <canvas id="homeownerGraph"></canvas>
+                </div>
+                
+                <div class="card watchlist">
+                    <h3>Recent Rental Requests</h3>
+                    <ul>
+                        <li>Saba H. → Mr. Kedir (Adama #12)</li>
+                        <li>Roba A. → Ms. Alem (Addis #45B)</li>
+                        <li>Lemi T. → Mr. Abebe (Debre Zeit #7)</li>
+                    </ul>
+                    <button class="download-btn">📥 Download Report</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Flagged Cases Tab -->
+        <div id="flagged-tab" class="tab-content">
+            <div class="card">
+                <h3>Flagged Tenants & Properties</h3>
+                <table width="100%">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Date Flagged</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Roba A.</td>
+                            <td>ET-1234567</td>
+                            <td>Suspicious ID document</td>
+                            <td><span class="status wanted">Active</span></td>
+                            <td>15/04/2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('wanted')">👁️ View</button>
+                                <button class="verify-btn">✅ Resolve</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Dawit M.</td>
+                            <td>ET-2345678</td>
+                            <td>Unpaid rent history</td>
+                            <td><span class="status flagged">Active</span></td>
+                            <td>10/04/2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('flagged')">👁️ View</button>
+                                <button class="verify-btn">✅ Resolve</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Addis #45B</td>
+                            <td>PROP-7890</td>
+                            <td>Multiple complaints</td>
+                            <td><span class="status pending">Under review</span></td>
+                            <td>05/04/2025</td>
+                            <td>
+                                <button class="view-btn" onclick="showDetails('property')">👁️ View</button>
+                                <button class="verify-btn">✅ Resolve</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tenant Verification Modal -->
+    <div class="overlay" onclick="hideDetails()"></div>
+    <div class="details-modal" id="tenant-modal">
+        <h3>Tenant Verification Details</h3>
+        <div class="modal-grid">
+            <div>
+                <p><strong>Tenant Name:</strong> Saba H.</p>
+                <p><strong>ID Number:</strong> 4456789</p>
+                <p><strong>Date of Birth:</strong> 15/08/1990</p>
+                <p><strong>Phone:</strong> 0912-345678</p>
+                <p><strong>Email:</strong> saba.h@example.com</p>
+                <p><strong>Previous Address:</strong> Shashamane, Oromia</p>
+            </div>
+            <div>
+                <p><strong>Verification Status:</strong> <span class="status verified">Verified ✔️</span></p>
+                <p><strong>Last Verified:</strong> 10/04/2025</p>
+                <p><strong>Verified By:</strong> Officer Demeke</p>
+                <p><strong>Criminal Record:</strong> None</p>
+                <p><strong>Wanted Status:</strong> Not wanted</p>
+                <p><strong>Risk Level:</strong> Low</p>
+            </div>
+        </div>
+        <p><strong>Notes:</strong><br>
+        Tenant has clean record. No criminal history found. Previous landlord reported positive rental experience.</p>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <button onclick="verifyTenant()" class="verify-btn">✅ Approve Verification</button>
+            <button onclick="flagTenant()" class="flag-btn">🚩 Flag Tenant</button>
+            <button onclick="hideDetails()" class="view-btn">✕ Close</button>
+        </div>
+    </div>
+    
+    <!-- Homeowner Details Modal -->
+    <div class="details-modal" id="homeowner-modal">
+        <div class="profile-card">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Homeowner" class="profile-img">
+            <div class="profile-info">
+                <h4>Mr. Kedir Mohammed</h4>
+                <p><strong>ID:</strong> ET-4456789</p>
+                <p><strong>Phone:</strong> 0912-345678</p>
+                <p><strong>Email:</strong> kedir.m@example.com</p>
+                <p><strong>Registration Date:</strong> 15/01/2024</p>
+            </div>
+        </div>
+        
+        <h3>Property Portfolio</h3>
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Adama #12</td>
+                    <td>Adama, Oromia</td>
+                    <td>Apartment</td>
+                    <td><span class="status approved">Rented</span></td>
+                    <td><button class="view-btn">👁️ View</button></td>
+                </tr>
+                <tr>
+                    <td>Adama #34</td>
+                    <td>Adama, Oromia</td>
+                    <td>House</td>
+                    <td><span class="status pending">Available</span></td>
+                    <td><button class="view-btn">👁️ View</button></td>
+                </tr>
+                <tr>
+                    <td>Addis #56</td>
+                    <td>Addis Ababa</td>
+                    <td>Apartment</td>
+                    <td><span class="status approved">Rented</span></td>
+                    <td><button class="view-btn">👁️ View</button></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3 style="margin-top: 20px;">Current Rental Requests</h3>
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th>Tenant</th>
+                    <th>Property</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Saba H.</td>
+                    <td>Adama #12</td>
+                    <td>10/04/2025</td>
+                    <td><span class="status approved">Approved</span></td>
+                    <td><button class="view-btn">👁️ View</button></td>
+                </tr>
+                <tr>
+                    <td>Lemi T.</td>
+                    <td>Adama #34</td>
+                    <td>12/04/2025</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td>
+                        <button class="view-btn">👁️ View</button>
+                        <button class="verify-btn">✅ Approve</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <button onclick="hideDetails()" class="view-btn" style="margin-top: 20px;">✕ Close</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Tab switching functionality
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Modal functions
+        function showDetails(type) {
+            document.querySelector('.overlay').style.display = 'block';
+            
+            if (type === 'verified' || type === 'wanted' || type === 'pending' || type === 'flagged') {
+                document.getElementById('tenant-modal').style.display = 'block';
+                
+                // Update modal content based on type
+                const modal = document.getElementById('tenant-modal');
+                const statusElement = modal.querySelector('span.status');
+                const title = modal.querySelector('h3');
+                
+                if (type === 'verified') {
+                    title.textContent = 'Tenant Verification Details (Verified)';
+                    statusElement.className = 'status verified';
+                    statusElement.textContent = 'Verified ✔️';
+                    modal.querySelector('strong:contains("Verification Status")').nextSibling.textContent = ' Verified ✔️';
+                    modal.querySelector('strong:contains("Criminal Record")').nextSibling.textContent = ' None';
+                    modal.querySelector('strong:contains("Wanted Status")').nextSibling.textContent = ' Not wanted';
+                } else if (type === 'wanted') {
+                    title.textContent = 'Tenant Verification Details (Wanted)';
+                    statusElement.className = 'status wanted';
+                    statusElement.textContent = 'Wanted ⚠️';
+                    modal.querySelector('strong:contains("Verification Status")').nextSibling.textContent = ' Wanted ⚠️';
+                    modal.querySelector('strong:contains("Criminal Record")').nextSibling.textContent = ' Fraud case #4567';
+                    modal.querySelector('strong:contains("Wanted Status")').nextSibling.textContent = ' Active warrant';
+                } else if (type === 'pending') {
+                    title.textContent = 'Tenant Verification Details (Pending)';
+                    statusElement.className = 'status pending';
+                    statusElement.textContent = 'Pending ⌛';
+                    modal.querySelector('strong:contains("Verification Status")').nextSibling.textContent = ' Pending ⌛';
+                    modal.querySelector('strong:contains("Criminal Record")').nextSibling.textContent = ' Check in progress';
+                    modal.querySelector('strong:contains("Wanted Status")').nextSibling.textContent = ' Unknown';
+                } else if (type === 'flagged') {
+                    title.textContent = 'Tenant Verification Details (Flagged)';
+                    statusElement.className = 'status flagged';
+                    statusElement.textContent = 'Flagged 🚩';
+                    modal.querySelector('strong:contains("Verification Status")').nextSibling.textContent = ' Flagged 🚩';
+                    modal.querySelector('strong:contains("Criminal Record")').nextSibling.textContent = ' Previous complaint';
+                    modal.querySelector('strong:contains("Wanted Status")').nextSibling.textContent = ' Not wanted';
+                }
+            } else if (type === 'property') {
+                // This would show property details modal
+            }
+            
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function showHomeownerDetails() {
+            document.querySelector('.overlay').style.display = 'block';
+            document.getElementById('homeowner-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideDetails() {
+            document.querySelector('.overlay').style.display = 'none';
+            document.querySelectorAll('.details-modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            document.body.style.overflow = 'auto';
+        }
+        
+        function verifyTenant() {
+            alert('Tenant verification approved! Notification sent to homeowner.');
+            hideDetails();
+        }
+        
+        function flagTenant() {
+            alert('Tenant flagged for review! Notification sent to investigation team.');
+            hideDetails();
+        }
+
+        // Close modal when pressing Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                hideDetails();
+            }
+        });
+
+        // Initialize verification chart
+        const verificationCtx = document.getElementById('verificationGraph').getContext('2d');
+        new Chart(verificationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Verified',
+                    data: [12, 19, 15, 22, 18, 25],
+                    backgroundColor: '#43a047',
+                },
+                {
+                    label: 'Pending',
+                    data: [5, 8, 6, 9, 7, 10],
+                    backgroundColor: '#fb8c00',
+                },
+                {
+                    label: 'Flagged',
+                    data: [2, 3, 4, 5, 3, 4],
+                    backgroundColor: '#e53935',
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { 
+                    legend: { 
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Monthly Verification Statistics'
+                    }
+                },
+                scales: { 
+                    y: { 
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Tenants'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Month'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Initialize homeowner chart
+        const homeownerCtx = document.getElementById('homeownerGraph').getContext('2d');
+        new Chart(homeownerCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Addis Ababa', 'Adama', 'Jimma', 'Debre Zeit', 'Other'],
+                datasets: [{
+                    data: [35, 25, 20, 15, 5],
+                    backgroundColor: [
+                        '#3949ab',
+                        '#1a237e',
+                        '#5c6bc0',
+                        '#7986cb',
+                        '#9fa8da'
+                    ],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { 
+                    legend: { 
+                        position: 'right',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Homeowner Distribution by Location'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

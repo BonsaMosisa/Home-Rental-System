@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List Your Property</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #1a237e;
+        --primary-light: #3949ab;
+        --gray: #f5f5f5;
+        --dark-gray: #e0e0e0;
+        --accent: #ffab00;
+        --text: #333333;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--gray);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 20px;
+      }
+
+      .form-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .form-header {
+        background-color: var(--primary);
+        color: white;
+        padding: 25px 40px;
+        text-align: center;
+      }
+
+      .form-header h1 {
+        font-size: 28px;
+        font-weight: 600;
+      }
+
+      .form-header p {
+        margin-top: 10px;
+        opacity: 0.9;
+      }
+
+      .form-body {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .form-column {
+        flex: 1;
+        min-width: 400px;
+        padding: 30px 40px;
+      }
+
+      .form-column:first-child {
+        border-right: 1px solid var(--dark-gray);
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 15px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--dark-gray);
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.2);
+      }
+
+      .price-type-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .price-type-option {
+        flex: 1;
+      }
+
+      .price-type-option input {
+        display: none;
+      }
+
+      .price-type-option label {
+        display: block;
+        padding: 12px;
+        background-color: var(--gray);
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 1px solid var(--dark-gray);
+      }
+
+      .price-type-option input:checked + label {
+        background-color: var(--primary-light);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .image-upload-container {
+        margin-top: 30px;
+      }
+
+      .image-upload {
+        border: 2px dashed var(--primary-light);
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        background-color: rgba(57, 73, 171, 0.05);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .image-upload:hover {
+        background-color: rgba(57, 73, 171, 0.1);
+        border-color: var(--primary);
+      }
+
+      .upload-icon {
+        font-size: 48px;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .upload-text {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      .upload-hint {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .preview-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .preview-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        aspect-ratio: 4/3;
+      }
+
+      .preview-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .remove-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background-color: rgba(255, 0, 0, 0.7);
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+      }
+
+      .remove-btn:hover {
+        background-color: rgba(255, 0, 0, 0.9);
+        transform: scale(1.1);
+      }
+
+      .submit-btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .submit-btn:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
+      }
+
+      .submit-btn i {
+        font-size: 18px;
+      }
+
+      .image-counter {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .form-body {
+          flex-direction: column;
+        }
+
+        .form-column:first-child {
+          border-right: none;
+          border-bottom: 1px solid var(--dark-gray);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .form-column {
+          min-width: 100%;
+          padding: 25px;
+        }
+
+        .form-header {
+          padding: 20px;
+        }
+
+        .preview-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .price-type-container {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="form-header">
+        <h1>List Your Property</h1>
+        <p>Fill out the form to add your property to our rental system</p>
+      </div>
+
+      <form id="propertyForm">
+        <div class="form-body">
+          <div class="form-column">
+            <div class="form-group">
+              <label for="title">Property Title*</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                required
+                placeholder="e.g. Beautiful 3-Bedroom Apartment"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description*</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="5"
+                required
+                placeholder="Describe your property in detail..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Full Address*</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                required
+                placeholder="Street address"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="city">City*</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                required
+                placeholder="e.g. Addis Ababa"
+              />
+            </div>
+          </div>
+
+          <div class="form-column">
+            <div class="form-group">
+              <label for="subcity">Subcity/Woreda</label>
+              <input
+                type="text"
+                id="subcity"
+                name="subcity"
+                placeholder="e.g. Bole"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="kebele">Kebele</label>
+              <input
+                type="text"
+                id="kebele"
+                name="kebele"
+                placeholder="Kebele number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="price">Monthly Rent (ETB)*</label>
+              <input
+                type="number"
+                id="price"
+                name="price"
+                min="0"
+                step="100"
+                required
+                placeholder="e.g. 5000"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Price Type*</label>
+              <div class="price-type-container">
+                <div class="price-type-option">
+                  <input
+                    type="radio"
+                    id="fixed_price"
+                    name="price_type"
+                    value="fixed"
+                    checked
+                  />
+                  <label for="fixed_price">Fixed Price</label>
+                </div>
+                <div class="price-type-option">
+                  <input
+                    type="radio"
+                    id="negotiable_price"
+                    name="price_type"
+                    value="negotiable"
+                  />
+                  <label for="negotiable_price">Negotiable</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bedrooms">Bedrooms</label>
+              <input
+                type="number"
+                id="bedrooms"
+                name="bedrooms"
+                min="0"
+                placeholder="Number of bedrooms"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bathrooms">Bathrooms</label>
+              <input
+                type="number"
+                id="bathrooms"
+                name="bathrooms"
+                min="0"
+                placeholder="Number of bathrooms"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="property_type">Property Type*</label>
+              <select id="property_type" name="property_type" required>
+                <option value="">Select Property Type</option>
+                <option value="apartment">Apartment</option>
+                <option value="house">House</option>
+                <option value="villa">Villa</option>
+                <option value="condo">Condo</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-upload-container">
+          <div class="form-column">
+            <label>Property Images (Exactly 4 Required)*</label>
+            <div class="image-upload" id="uploadArea">
+              <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <div class="upload-text">Click to upload or drag and drop</div>
+              <div class="upload-hint">
+                Upload exactly 4 high-quality images (JPG, PNG)
+              </div>
+              <input
+                type="file"
+                id="images"
+                name="images[]"
+                multiple
+                accept="image/*"
+                required
+                style="display: none"
+              />
+            </div>
+            <div class="image-counter" id="imageCounter">
+              0/4 images selected
+            </div>
+            <div class="preview-container" id="imagePreview"></div>
+          </div>
+        </div>
+
+        <div class="form-column">
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fas fa-home"></i> List My Property
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // DOM Elements
+      const uploadArea = document.getElementById("uploadArea");
+      const fileInput = document.getElementById("images");
+      const previewContainer = document.getElementById("imagePreview");
+      const submitBtn = document.getElementById("submitBtn");
+      const imageCounter = document.getElementById("imageCounter");
+      const propertyForm = document.getElementById("propertyForm");
+
+      // Handle click on upload area
+      uploadArea.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      // Handle drag and drop
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.style.backgroundColor = "rgba(57, 73, 171, 0.1)";
+        uploadArea.style.borderColor = "var(--primary)";
+      });
+
+      uploadArea.addEventListener("dragleave", () => {
+        uploadArea.style.backgroundColor = "rgba(57, 73, 171, 0.05)";
+        uploadArea.style.borderColor = "var(--primary-light)";
+      });
+
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.style.backgroundColor = "rgba(57, 73, 171, 0.05)";
+        uploadArea.style.borderColor = "var(--primary-light)";
+
+        if (e.dataTransfer.files.length) {
+          // Only accept up to 4 files
+          const files = Array.from(e.dataTransfer.files).slice(0, 4);
+          const dataTransfer = new DataTransfer();
+          files.forEach((file) => dataTransfer.items.add(file));
+          fileInput.files = dataTransfer.files;
+
+          updatePreview();
+        }
+      });
+
+      // Handle file selection - enforce exactly 4 images
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 4) {
+          alert("Maximum 4 images allowed. Only the first 4 will be selected.");
+          const files = Array.from(fileInput.files).slice(0, 4);
+          const dataTransfer = new DataTransfer();
+          files.forEach((file) => dataTransfer.items.add(file));
+          fileInput.files = dataTransfer.files;
+        }
+        updatePreview();
+      });
+
+      // Update image preview and counter
+      function updatePreview() {
+        previewContainer.innerHTML = "";
+        const files = Array.from(fileInput.files);
+
+        // Update counter
+        imageCounter.textContent = `${files.length}/4 images selected`;
+        imageCounter.style.color =
+          files.length === 4 ? "var(--primary)" : "#dc2626";
+
+        if (files.length === 0) {
+          previewContainer.innerHTML =
+            '<div style="grid-column: 1/-1; text-align: center; color: #666;">No images selected</div>';
+          return;
+        }
+
+        files.forEach((file, index) => {
+          if (!file.type.match("image.*")) return;
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const previewItem = document.createElement("div");
+            previewItem.className = "preview-item";
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.alt = `Property image ${index + 1}`;
+
+            const removeBtn = document.createElement("button");
+            removeBtn.className = "remove-btn";
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.onclick = (e) => {
+              e.stopPropagation();
+              previewItem.remove();
+              // Create new FileList without the removed file
+              const newFiles = Array.from(fileInput.files).filter(
+                (_, i) => i !== index
+              );
+              const dataTransfer = new DataTransfer();
+              newFiles.forEach((file) => dataTransfer.items.add(file));
+              fileInput.files = dataTransfer.files;
+              updatePreview();
+            };
+
+            previewItem.appendChild(img);
+            previewItem.appendChild(removeBtn);
+            previewContainer.appendChild(previewItem);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Form submission with validation
+      propertyForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // Validate exactly 4 images
+        if (fileInput.files.length !== 4) {
+          alert("Please upload exactly 4 images of your property.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+        const formData = new FormData(this);
+
+        try {
+          const response = await fetch("property_post.php", {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            alert("Property listed successfully!");
+            window.location.href = "property_view.php?id=" + result.property_id;
+          } else {
+            alert("Error: " + result.message);
+          }
+        } catch (error) {
+          alert("Network error: " + error.message);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-home"></i> List My Property';
+        }
+      });
+    </script>
+  </body>
+</html>
